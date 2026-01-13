@@ -18,8 +18,6 @@ exports.generateImage = async (req, res) => {
   try {
     console.log(`Started processing of image generation request`);
     const { prompt, resolution } = req.body;
-    console.log(process.env.HUGGING_FACE_API_KEY);
-  
     console.log(
       `Started processing of image generation request for user id ${req.user.id}`
     );
@@ -49,9 +47,7 @@ exports.generateImage = async (req, res) => {
 
     const uploadedImage = await uploadImage(buffer);
 
-    console.log(uploadedImage)
-
-    await Image.create({
+     await Image.create({
       prompt,
       image_url: uploadedImage?.url,
       user_id: req.user.id,
@@ -127,7 +123,7 @@ async function uploadImage(buffer) {
 //       message: "Image fetched successfully",
 //       images,
 //     });
-//  } catch (error) {
+//   } catch (error) {
 //     console.error(`Error in fetching image history. Error is ${error.message}`);
 //     return res.status(500).json({
 //       message: "Internal server error",
