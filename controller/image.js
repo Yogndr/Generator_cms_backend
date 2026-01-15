@@ -47,7 +47,7 @@ exports.generateImage = async (req, res) => {
 
     const uploadedImage = await uploadImage(buffer);
 
-     await Image.create({
+    await Image.create({
       prompt,
       image_url: uploadedImage?.url,
       user_id: req.user.id,

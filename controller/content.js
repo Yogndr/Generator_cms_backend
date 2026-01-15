@@ -1,23 +1,18 @@
 const { GoogleGenAI } = require("@google/genai");
-// const Content = require("../models/content");
 const mongoose = require("mongoose");
 require("dotenv").config();
 const Content = require("../models/content");
-// const { ACTIONS } = require("../constant");
+const { ACTIONS } = require("../constant");
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-exports.rewrite = async (req, res) => {
+exports.generateContent = async (req, res) => {
   try {
-    console.log("hi")
-    // console.log(
-    //   `Started processing of content generation request for user id ${req.user.id} and action is ${req.params.action}`
-    // );
     console.log(
-      `Started processing of content generation request for user id ${req.user.id}`
+      `Started processing of content generation request for user id ${req.user.id} and action is ${req.params.action}`
     );
     const { content } = req.body;
-    // const action = req.params.action;
+    const action = req.params.action;
 
     if (!content) {
       return res.status(400).json({
@@ -25,34 +20,31 @@ exports.rewrite = async (req, res) => {
       });
     }
 
-    // const actionObj = ACTIONS[action];
+    const actionObj = ACTIONS[action];
 
-    // if (!actionObj) {
-    //   return res.status(400).json({
-    //     message: "Invalid action",
-    //   });
-    // }
+    if (!actionObj) {
+      return res.status(400).json({
+        message: "Invalid action",
+      });
+    }
 
-    // const prompt = ` 
-    //   ${actionObj.prompt}
-    //   Content: ${content}
-    // `;
-  const prompt=`Rewrite the following content but keep the meaning same.
-            Content is: ${content}`
+    const prompt = ` 
+      ${actionObj.prompt}
+      Content: ${content}
+    `;
+
     const updated_content = await generateContentWithGemini(prompt);
 
     await Content.create({
       user_id: req.user.id,
       input_prompt: content,
       output_content: updated_content,
-      type: "rewrite",
+      type: action,
     });
 
     return res.status(200).json({
-    //   message: actionObj.message,
-      
-    message:"content rewritten sucessfully",
-    content: updated_content,
+      message: actionObj.message,
+      content: updated_content,
     });
   } catch (error) {
     console.error(`Error in generating content. Error is ${error.message}`);
@@ -67,7 +59,6 @@ async function generateContentWithGemini(prompt) {
     model: "gemini-2.5-flash",
     contents: prompt,
   });
-  console.log(response.text);
   return response.text;
 }
 
