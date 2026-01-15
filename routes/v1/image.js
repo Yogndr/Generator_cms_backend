@@ -4,6 +4,6 @@ const { auth } = require("../../middleware/auth");
 const router = express.Router();
 
 router.post("/generate",auth, generateImage);
-// // router.get("/history", auth, history);
+router.get("/history", auth, history);
 
 module.exports = router;
