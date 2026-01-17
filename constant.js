@@ -6,7 +6,6 @@ exports.RESOLUTION_MAP = {
   "768x1024": { width: 768, height: 1024 },
 };
 
-
 exports.ACTIONS = {
   rewrite: {
     prompt: `
@@ -46,5 +45,24 @@ exports.ACTIONS = {
       Return plain text only, do not include explanations about your writing process or extra commentary.
     `,
     message: "Article generated successfully",
+  },
+  "seo-content": {
+    prompt: `
+    You are an SEO content specialist.
+    Analyze the user provided article and generate the following:
+
+    1. An SEO optimized title (max 50 characters)
+    2. List of relevant SEO keyword (comma-separated)
+    3. A meta description (max 150 character)
+
+    Return the output strictly in the following format:
+
+    SEO Title:
+    SEO Keywords:
+    Meta description:
+
+    Return plain text only. Do not include explanation or extra content. 
+    `,
+    message: "SEO content generated successfully",
   },
 };
